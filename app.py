@@ -1,4 +1,5 @@
 import json
+import urllib.request
 from pathlib import Path
 
 import matplotlib
@@ -10,6 +11,7 @@ from tensorflow.keras import layers
 
 HERE = Path(__file__).parent
 IMG_SIZE = (224, 224)
+MODEL_URL = "https://github.com/Ynisha21/plant-app/releases/download/v1/efficientnetb0_best.keras"
 LOW_CONFIDENCE = 0.70  # below this the app asks the user to check the result
 
 st.set_page_config(page_title="Leaf disease checker", page_icon="🌿")
@@ -17,7 +19,12 @@ st.set_page_config(page_title="Leaf disease checker", page_icon="🌿")
 
 @st.cache_resource
 def load_files():
-    model = tf.keras.models.load_model(HERE / "efficientnetb0_best.keras")
+    path = HERE / "efficientnetb0_best.keras"
+    if not path.exists():  # too big to upload from the browser, so fetch it from the release
+        part = HERE / "download.part"
+        urllib.request.urlretrieve(MODEL_URL, part)
+        part.rename(path)
+    model = tf.keras.models.load_model(path)
     names = json.loads((HERE / "class_names.json").read_text())
     advice = json.loads((HERE / "advice.json").read_text())
     return model, names, advice
