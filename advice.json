@@ -1,0 +1,62 @@
+{
+  "Pepper__bell___Bacterial_spot": {
+    "display_name": "Pepper bell - Bacterial spot",
+    "advice": "Remove and destroy badly infected leaves, water at the base of the plant (not over the leaves) and avoid working in the field when plants are wet. A copper-based spray may help in the early stage. Use clean seed and rotate crops next season."
+  },
+  "Pepper__bell___healthy": {
+    "display_name": "Pepper bell - Healthy",
+    "advice": "No disease detected. Keep checking the leaves regularly, water at the base and keep enough space between plants for good air flow."
+  },
+  "Potato___Early_blight": {
+    "display_name": "Potato - Early blight",
+    "advice": "Remove infected lower leaves, avoid overhead watering and keep plants well fed, because stressed plants catch it more easily. A protectant fungicide can slow the spread. Rotate crops every year."
+  },
+  "Potato___Late_blight": {
+    "display_name": "Potato - Late blight",
+    "advice": "This disease spreads very fast in cool, wet weather. Remove and destroy infected plants (do not compost them), stop overhead watering and contact your local agriculture officer quickly about a suitable fungicide for the rest of the field."
+  },
+  "Potato___healthy": {
+    "display_name": "Potato - Healthy",
+    "advice": "No disease detected. Keep monitoring the plants, avoid waterlogging and rotate crops each season."
+  },
+  "Tomato_Bacterial_spot": {
+    "display_name": "Tomato - Bacterial spot",
+    "advice": "Remove infected leaves, avoid overhead watering and do not handle plants when they are wet. A copper-based spray may help early on. Use disease-free seedlings and rotate crops."
+  },
+  "Tomato_Early_blight": {
+    "display_name": "Tomato - Early blight",
+    "advice": "Remove infected lower leaves, mulch the soil to stop spores splashing up, water at the base and keep good spacing. A protectant fungicide can slow the spread. Rotate crops."
+  },
+  "Tomato_Late_blight": {
+    "display_name": "Tomato - Late blight",
+    "advice": "A fast-spreading disease in cool, wet weather. Remove and destroy infected plants, avoid overhead watering and ask your local agriculture officer about a suitable fungicide for the healthy plants nearby."
+  },
+  "Tomato_Leaf_Mold": {
+    "display_name": "Tomato - Leaf mold",
+    "advice": "Improve air flow: prune extra leaves, widen the spacing and reduce humidity (especially in greenhouses). Remove infected leaves. A fungicide may be needed if it keeps spreading."
+  },
+  "Tomato_Septoria_leaf_spot": {
+    "display_name": "Tomato - Septoria leaf spot",
+    "advice": "Remove infected lower leaves, mulch the soil, water at the base and clear old plant debris after harvest. A protectant fungicide can help if it spreads. Rotate crops."
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "display_name": "Tomato - Spider mites",
+    "advice": "Check the underside of the leaves. Spray plants with water, or use neem oil or insecticidal soap. Mites like hot, dry and dusty conditions, so keep plants watered. For heavy attacks ask a local expert about a miticide."
+  },
+  "Tomato__Target_Spot": {
+    "display_name": "Tomato - Target spot",
+    "advice": "Remove infected leaves, improve air flow by pruning and spacing, avoid overhead watering and clear plant debris. A fungicide can help if it spreads."
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "display_name": "Tomato - Yellow leaf curl virus",
+    "advice": "There is no cure. Remove and destroy infected plants early. The virus is spread by whiteflies, so use yellow sticky traps, neem-based sprays or nets, and plant resistant varieties next time."
+  },
+  "Tomato__Tomato_mosaic_virus": {
+    "display_name": "Tomato - Mosaic virus",
+    "advice": "There is no cure. Remove and destroy infected plants, wash hands and clean tools after touching them (including after handling tobacco), and use resistant varieties and clean seed."
+  },
+  "Tomato_healthy": {
+    "display_name": "Tomato - Healthy",
+    "advice": "No disease detected. Keep checking the leaves regularly, water at the base of the plant and keep good spacing."
+  }
+}

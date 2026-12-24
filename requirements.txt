@@ -1,0 +1,6 @@
+streamlit
+tensorflow==2.22.0
+keras==3.15.1
+numpy
+pillow
+matplotlib
