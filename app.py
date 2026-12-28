@@ -100,8 +100,10 @@ header[data-testid="stHeader"] {background:transparent;}
 .stButton button[kind="primary"] {background:linear-gradient(135deg,#1f6b35,#123d28);
   color:#f6f3e7;border:none;box-shadow:0 10px 22px rgba(18,61,40,.3);}
 .stButton button[kind="primary"]:hover {color:#f6f3e7;}
+.stButton button[kind="primary"] p {color:#f6f3e7 !important;}
 .stButton button[kind="secondary"] {background:rgba(255,254,248,.85);color:#123d28;border:1px solid #8fb573;}
 .stButton button[kind="secondary"]:hover {background:#eef3d8;color:#123d28;border-color:#8fb573;}
+
 
 .card {background:linear-gradient(180deg,#fffef8,#f4f8e9);border:1px solid #c4d9ae;border-radius:20px;
   padding:22px;margin:8px 0;box-shadow:0 10px 26px rgba(20,53,36,.10);transition:.25s;height:100%;}
