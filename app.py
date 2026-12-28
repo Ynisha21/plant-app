@@ -60,7 +60,8 @@ CSS = """
   linear-gradient(160deg,#eef3d8,#d7e8c3 55%,#b9d6a8);}
 .stApp p,.stApp li,.stApp label {font-family:'DM Sans',sans-serif;color:#143524;}
 header[data-testid="stHeader"] {background:transparent;}
-.block-container {max-width:1150px;padding-top:1.5rem;}
+[data-testid="stDecoration"] {display:none !important;}
+.block-container {max-width:1150px;padding-top:1.2rem;}
 
 div[role="radiogroup"] {gap:8px;flex-wrap:wrap;margin-bottom:18px;}
 div[role="radiogroup"] label {background:#fffef8;border:1px solid #a9c795;border-radius:999px;
@@ -68,10 +69,12 @@ div[role="radiogroup"] label {background:#fffef8;border:1px solid #a9c795;border
 div[role="radiogroup"] label:hover {transform:translateY(-2px);}
 div[role="radiogroup"] label:has(input:checked) {background:#123d28;}
 div[role="radiogroup"] label:has(input:checked) p {color:#f6f3e7 !important;}
-div[role="radiogroup"] label[data-baseweb="radio"] > div:first-child {display:none;}
+div[role="radiogroup"] label > div:first-child,
+div[role="radiogroup"] label > div:first-of-type {display:none !important;}
+div[role="radiogroup"] input {position:absolute;opacity:0;width:0;height:0;}
 
 .hero {background:radial-gradient(circle at 85% 20%,#6fa84f,transparent 45%),#123d28;border-radius:28px;
-  padding:48px 44px;box-shadow:0 20px 45px rgba(18,61,40,.3);display:flex;gap:36px;align-items:center;}
+  padding:42px 44px;box-shadow:0 20px 45px rgba(18,61,40,.3);display:flex;gap:36px;align-items:center;}
 .hero-text {flex:1.2;}
 .hero h1,.hero p {color:#f6f3e7;}
 .hero h1 {font-family:Fraunces,serif;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:0 0 14px;}
@@ -79,7 +82,7 @@ div[role="radiogroup"] label[data-baseweb="radio"] > div:first-child {display:no
 .badge {display:inline-block;background:rgba(197,232,138,.18);color:#c5e88a;border-radius:999px;
   padding:6px 14px;font-size:.85rem;margin-bottom:16px;}
 .hero-img {flex:1;position:relative;min-width:260px;}
-.hero-img img {width:100%;height:320px;object-fit:cover;border-radius:22px;}
+.hero-img img {width:100%;height:300px;object-fit:cover;border-radius:22px;}
 .float {position:absolute;background:#fffef8;border-radius:14px;padding:10px 14px;
   box-shadow:0 12px 28px rgba(0,0,0,.25);font-size:.9rem;color:#143524;}
 .float b {color:#1f6b35;}
@@ -147,9 +150,9 @@ if page == "Dashboard":
         <p>🍅 Tomato &nbsp; 🥔 Potato &nbsp; 🫑 Pepper</p>
       </div>
       <div class="hero-img">
-        <img src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=900&q=80">
-        <div class="float float1">🍅 Tomato<br><b>Early Blight · 94%</b></div>
-        <div class="float float2">🥔 Potato<br><b>Healthy ✓</b></div>
+        <img src="https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=900&q=80">
+        <div class="float float1">🍅 Tomato leaf<br><b>Early Blight · 94%</b></div>
+        <div class="float float2">🌿 Scan result<br><b>Healthy ✓</b></div>
       </div>
     </div>
     """, unsafe_allow_html=True)
