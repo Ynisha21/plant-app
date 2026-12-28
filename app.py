@@ -54,21 +54,22 @@ def predict_with_gradcam(model, img):
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap');
-.stApp {background:linear-gradient(160deg,#f6f3e7,#e4f0dc 55%,#cfe5cd);}
+.stApp {background:
+  radial-gradient(circle at 10% 0%, rgba(111,168,79,.35), transparent 40%),
+  radial-gradient(circle at 95% 90%, rgba(18,61,40,.25), transparent 45%),
+  linear-gradient(160deg,#eef3d8,#d7e8c3 55%,#b9d6a8);}
 .stApp p,.stApp li,.stApp label {font-family:'DM Sans',sans-serif;color:#143524;}
 header[data-testid="stHeader"] {background:transparent;}
 .block-container {max-width:1150px;padding-top:1.5rem;}
 
-/* pill menu */
 div[role="radiogroup"] {gap:8px;flex-wrap:wrap;margin-bottom:18px;}
-div[role="radiogroup"] label {background:#fffef8;border:1px solid #cfe0c2;border-radius:999px;
+div[role="radiogroup"] label {background:#fffef8;border:1px solid #a9c795;border-radius:999px;
   padding:8px 18px;cursor:pointer;transition:.2s;}
 div[role="radiogroup"] label:hover {transform:translateY(-2px);}
 div[role="radiogroup"] label:has(input:checked) {background:#123d28;}
 div[role="radiogroup"] label:has(input:checked) p {color:#f6f3e7 !important;}
-div[role="radiogroup"] label > div:first-child {display:none;}
+div[role="radiogroup"] label[data-baseweb="radio"] > div:first-child {display:none;}
 
-/* hero */
 .hero {background:radial-gradient(circle at 85% 20%,#6fa84f,transparent 45%),#123d28;border-radius:28px;
   padding:48px 44px;box-shadow:0 20px 45px rgba(18,61,40,.3);display:flex;gap:36px;align-items:center;}
 .hero-text {flex:1.2;}
@@ -86,17 +87,15 @@ div[role="radiogroup"] label > div:first-child {display:none;}
 .float2 {bottom:18px;right:-10px;}
 @media (max-width:800px){.hero{flex-direction:column;padding:34px 24px;}.float1{left:8px;}.float2{right:8px;}}
 
-/* buttons */
 .stButton button {border-radius:999px;padding:12px 28px;font-weight:700;font-size:1rem;}
 .stButton button[kind="primary"] {background:#c5e88a;color:#123d28;border:none;}
 .stButton button[kind="primary"]:hover {background:#d8f5a5;color:#123d28;}
-.stButton button[kind="secondary"] {background:#fffef8;color:#123d28;border:1px solid #b9d3a8;}
+.stButton button[kind="secondary"] {background:#fffef8;color:#123d28;border:1px solid #8fb573;}
 
-.card {background:#fffef8;border:1px solid #d9e4cf;border-radius:18px;padding:20px;margin:8px 0;
-  box-shadow:0 8px 22px rgba(20,53,36,.08);transition:.2s;height:100%;}
-.card:hover {transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,53,36,.14);}
+.card {background:#fffef8;border:1px solid #c4d9ae;border-radius:18px;padding:20px;margin:8px 0;
+  box-shadow:0 8px 22px rgba(20,53,36,.10);transition:.2s;height:100%;}
+.card:hover {transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,53,36,.16);}
 .big {font-family:Fraunces,serif;font-size:2rem;color:#1f6b35;}
-.icon {font-size:1.6rem;}
 .step {width:34px;height:34px;border-radius:50%;background:#123d28;color:#c5e88a;
   display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px;}
 [data-testid="stFileUploaderDropzone"] {background:#fffef8;border:2px dashed #2e7d32;border-radius:16px;}
