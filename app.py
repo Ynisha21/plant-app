@@ -1,3 +1,4 @@
+import base64
 import html
 import json
 import urllib.request
@@ -51,6 +52,12 @@ def predict_with_gradcam(model, img):
     overlay = np.clip(0.6 * img.numpy() / 255 + 0.4 * heat, 0, 1)
     return probs[0].numpy(), overlay
 
+def hero_image():
+    local = HERE / "hero.jpg"
+    if local.exists():
+        return "data:image/jpeg;base64," + base64.b64encode(local.read_bytes()).decode()
+    return "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&q=80"
+
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap');
@@ -63,44 +70,49 @@ header[data-testid="stHeader"] {background:transparent;}
 [data-testid="stDecoration"] {display:none !important;}
 .block-container {max-width:1150px;padding-top:1.2rem;}
 
-div[role="radiogroup"] {gap:8px;flex-wrap:wrap;margin-bottom:18px;}
-div[role="radiogroup"] label {background:#fffef8;border:1px solid #a9c795;border-radius:999px;
-  padding:8px 18px;cursor:pointer;transition:.2s;}
-div[role="radiogroup"] label:hover {transform:translateY(-2px);}
-div[role="radiogroup"] label:has(input:checked) {background:#123d28;}
-div[role="radiogroup"] label:has(input:checked) p {color:#f6f3e7 !important;}
-div[role="radiogroup"] label > div:first-child,
-div[role="radiogroup"] label > div:first-of-type {display:none !important;}
-div[role="radiogroup"] input {position:absolute;opacity:0;width:0;height:0;}
-
-.hero {background:radial-gradient(circle at 85% 20%,#6fa84f,transparent 45%),#123d28;border-radius:28px;
-  padding:42px 44px;box-shadow:0 20px 45px rgba(18,61,40,.3);display:flex;gap:36px;align-items:center;}
+.hero {background:
+  radial-gradient(circle at 85% 15%,rgba(197,232,138,.45),transparent 42%),
+  radial-gradient(circle at 0% 100%,rgba(111,168,79,.35),transparent 45%),#0e3524;
+  border:1px solid rgba(197,232,138,.25);border-radius:32px;padding:42px 44px;
+  box-shadow:0 30px 60px rgba(14,53,36,.38),inset 0 1px 0 rgba(255,255,255,.12);
+  display:flex;gap:36px;align-items:center;}
 .hero-text {flex:1.2;}
 .hero h1,.hero p {color:#f6f3e7;}
 .hero h1 {font-family:Fraunces,serif;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:0 0 14px;}
-.hero h1 em {color:#c5e88a;}
-.badge {display:inline-block;background:rgba(197,232,138,.18);color:#c5e88a;border-radius:999px;
-  padding:6px 14px;font-size:.85rem;margin-bottom:16px;}
+.hero h1 em {background:linear-gradient(90deg,#c5e88a,#8fd14f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.badge {display:inline-block;background:rgba(197,232,138,.16);color:#c5e88a;
+  border:1px solid rgba(197,232,138,.35);border-radius:999px;
+  padding:6px 14px;font-size:.85rem;margin-bottom:16px;letter-spacing:.04em;}
 .hero-img {flex:1;position:relative;min-width:260px;}
-.hero-img img {width:100%;height:300px;object-fit:cover;border-radius:22px;}
-.float {position:absolute;background:#fffef8;border-radius:14px;padding:10px 14px;
-  box-shadow:0 12px 28px rgba(0,0,0,.25);font-size:.9rem;color:#143524;}
+.hero-img img {width:100%;height:300px;object-fit:cover;border-radius:24px;
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 45px rgba(0,0,0,.35);}
+.float {position:absolute;background:rgba(255,254,248,.88);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:10px 14px;
+  box-shadow:0 16px 32px rgba(0,0,0,.28);font-size:.9rem;color:#143524;}
 .float b {color:#1f6b35;}
 .float1 {top:18px;left:-18px;}
 .float2 {bottom:18px;right:-10px;}
 @media (max-width:800px){.hero{flex-direction:column;padding:34px 24px;}.float1{left:8px;}.float2{right:8px;}}
 
-.stButton button {border-radius:999px;padding:12px 28px;font-weight:700;font-size:1rem;}
-.stButton button[kind="primary"] {background:#c5e88a;color:#123d28;border:none;}
-.stButton button[kind="primary"]:hover {background:#d8f5a5;color:#123d28;}
-.stButton button[kind="secondary"] {background:#fffef8;color:#123d28;border:1px solid #8fb573;}
+.stButton button {border-radius:999px;padding:10px 18px;font-weight:700;transition:.2s;}
+.stButton button:hover {transform:translateY(-2px);}
+.stButton button[kind="primary"] {background:linear-gradient(135deg,#1f6b35,#123d28);
+  color:#f6f3e7;border:none;box-shadow:0 10px 22px rgba(18,61,40,.3);}
+.stButton button[kind="primary"]:hover {color:#f6f3e7;}
+.stButton button[kind="secondary"] {background:rgba(255,254,248,.85);color:#123d28;border:1px solid #8fb573;}
+.stButton button[kind="secondary"]:hover {background:#eef3d8;color:#123d28;border-color:#8fb573;}
 
-.card {background:#fffef8;border:1px solid #c4d9ae;border-radius:18px;padding:20px;margin:8px 0;
-  box-shadow:0 8px 22px rgba(20,53,36,.10);transition:.2s;height:100%;}
-.card:hover {transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,53,36,.16);}
+.card {background:linear-gradient(180deg,#fffef8,#f4f8e9);border:1px solid #c4d9ae;border-radius:20px;
+  padding:22px;margin:8px 0;box-shadow:0 10px 26px rgba(20,53,36,.10);transition:.25s;height:100%;}
+.card:hover {transform:translateY(-5px);box-shadow:0 18px 36px rgba(20,53,36,.18);}
 .big {font-family:Fraunces,serif;font-size:2rem;color:#1f6b35;}
-.step {width:34px;height:34px;border-radius:50%;background:#123d28;color:#c5e88a;
-  display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px;}
+.chip {width:46px;height:46px;border-radius:14px;font-size:1.35rem;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#dff0c2,#b9d6a8);box-shadow:inset 0 1px 0 #fff;}
+.step {width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1f6b35,#123d28);
+  color:#c5e88a;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px;}
+.footer {text-align:center;color:#3d5c46;font-size:.9rem;padding:26px 0 8px;}
 [data-testid="stFileUploaderDropzone"] {background:#fffef8;border:2px dashed #2e7d32;border-radius:16px;}
 img {border-radius:16px;}
 </style>
@@ -125,6 +137,7 @@ Tomato_healthy .871 .992 .927 238"""
 
 ADVICE = json.loads((HERE / "advice.json").read_text())
 st.session_state.setdefault("history", [])
+st.session_state.setdefault("page", "Dashboard")
 
 def card(body):
     st.markdown(f'<div class="card">{body}</div>', unsafe_allow_html=True)
@@ -137,20 +150,26 @@ def cards(items):
         with col:
             card(f'<div class="big">{title}</div><p>{text}</p>')
 
-page = st.radio("Menu", ["Dashboard", "Detect", "History", "Disease guide", "Evaluation", "About"],
-                horizontal=True, key="page", label_visibility="collapsed")
+PAGES = ["Dashboard", "Detect", "History", "Disease guide", "Evaluation", "About"]
+for col, name in zip(st.columns(len(PAGES)), PAGES):
+    with col:
+        st.button(name, key=f"nav_{name}", use_container_width=True,
+                  type="primary" if st.session_state.page == name else "secondary",
+                  on_click=go, args=(name,))
+page = st.session_state.page
+st.write("")
 
 if page == "Dashboard":
-    st.markdown("""
+    st.markdown(f"""
     <div class="hero">
       <div class="hero-text">
-        <span class="badge">🌿 AI leaf diagnosis</span>
+        <span class="badge">🌿 AI LEAF DIAGNOSIS</span>
         <h1>Know what your leaf<br>is <em>telling you.</em></h1>
         <p>Upload a photo. See the disease, how sure the model is, where it looked and what to do.</p>
         <p>🍅 Tomato &nbsp; 🥔 Potato &nbsp; 🫑 Pepper</p>
       </div>
       <div class="hero-img">
-        <img src="https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=900&q=80">
+        <img src="{hero_image()}">
         <div class="float float1">🍅 Tomato leaf<br><b>Early Blight · 94%</b></div>
         <div class="float float2">🌿 Scan result<br><b>Healthy ✓</b></div>
       </div>
@@ -164,9 +183,12 @@ if page == "Dashboard":
     with b2:
         st.button("📖 Browse diseases", on_click=go, args=("Disease guide",), use_container_width=True)
 
-    cards([("🎯 92.2%", "<b>Test accuracy</b><br>on 3,096 unseen leaves"),
-           ("🍃 15", "<b>Classes</b><br>tomato, potato and pepper"),
-           ("📊 0.916", "<b>Macro F1 score</b><br>balanced across all diseases")])
+    for col, (icon, title, text) in zip(st.columns(3), [
+            ("🎯", "92.2%", "<b>Test accuracy</b><br>on 3,096 unseen leaves"),
+            ("🍃", "15", "<b>Classes</b><br>tomato, potato and pepper"),
+            ("📊", "0.916", "<b>Macro F1 score</b><br>balanced across all diseases")]):
+        with col:
+            card(f'<div class="chip">{icon}</div><div class="big">{title}</div><p>{text}</p>')
 
     st.subheader("How it works")
     for col, (n, title, text) in zip(st.columns(3), [
@@ -175,6 +197,9 @@ if page == "Dashboard":
             ("3", "💊 Get treatment", "Disease, confidence and what to do next.")]):
         with col:
             card(f'<div class="step">{n}</div><b>{title}</b><p>{text}</p>')
+
+    st.markdown('<div class="footer">🌿 LeafCheck · EfficientNetB0 + Grad-CAM · '
+                'For guidance only, not a confirmed diagnosis</div>', unsafe_allow_html=True)
 
 elif page == "Detect":
     left, right = st.columns(2, gap="large")
