@@ -164,7 +164,7 @@ if page == "Dashboard":
     st.markdown(f"""
     <div class="hero">
       <div class="hero-text">
-        <span class="badge">🌿 AI LEAF DIAGNOSIS</span>
+        <span class="badge">🌿 LEAFCHECK · AI LEAF DIAGNOSIS</span>
         <h1>Know what your leaf<br>is <em>telling you.</em></h1>
         <p>Upload a photo. See the disease, how sure the model is, where it looked and what to do.</p>
         <p>🍅 Tomato &nbsp; 🥔 Potato &nbsp; 🫑 Pepper</p>
