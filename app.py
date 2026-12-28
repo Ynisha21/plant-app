@@ -209,6 +209,9 @@ elif page == "Detect":
         photo = (st.file_uploader("Leaf photo", type=["jpg", "jpeg", "png"]) if source == "Upload"
                  else st.camera_input("Take a photo of one leaf"))
         st.caption("Use one leaf, good light and a plain background.")
+        if photo:
+            st.image(photo, caption="Your uploaded leaf", width="stretch")
+            photo.seek(0)
     with right:
         if not photo:
             card("<b>Your result will appear here.</b>")
