@@ -104,7 +104,6 @@ header[data-testid="stHeader"] {background:transparent;}
 .stButton button[kind="secondary"] {background:rgba(255,254,248,.85);color:#123d28;border:1px solid #8fb573;}
 .stButton button[kind="secondary"]:hover {background:#eef3d8;color:#123d28;border-color:#8fb573;}
 
-
 .card {background:linear-gradient(180deg,#fffef8,#f4f8e9);border:1px solid #c4d9ae;border-radius:20px;
   padding:22px;margin:8px 0;box-shadow:0 10px 26px rgba(20,53,36,.10);transition:.25s;height:100%;}
 .card:hover {transform:translateY(-5px);box-shadow:0 18px 36px rgba(20,53,36,.18);}
@@ -172,8 +171,8 @@ if page == "Dashboard":
       </div>
       <div class="hero-img">
         <img src="{hero_image()}">
-        <div class="float float1">🍅 Tomato leaf<br><b>Early Blight · 94%</b></div>
-        <div class="float float2">🌿 Scan result<br><b>Healthy ✓</b></div>
+        <div class="float float1">📸 Upload<br><b>a leaf photo</b></div>
+        <div class="float float2">🔍 Get<br><b>disease + heatmap + treatment</b></div>
       </div>
     </div>
     """, unsafe_allow_html=True)
