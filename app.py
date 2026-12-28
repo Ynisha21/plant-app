@@ -53,7 +53,7 @@ def predict_with_gradcam(model, img):
     return probs[0].numpy(), overlay
 
 def hero_image():
-    local = HERE / "hero.jpg"
+    local = HERE / "hero.png"
     if local.exists():
         return "data:image/jpeg;base64," + base64.b64encode(local.read_bytes()).decode()
     return "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&q=80"
